@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cari produk kebutuhan harian di Toko Dwi Sandy.">
+  <title>Produk - Toko Dwi Sandy</title>
+  <link rel="stylesheet" href="css/style.css?v=orders-ui-20261212">
+  <link rel="stylesheet" href="css/navbar.css?v=multi-page-20261212">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/produk.css">
+  <link rel="stylesheet" href="css/checkout.css?v=orders-ui-20261212">
+  <link rel="stylesheet" href="css/admin.css?v=orders-ui-20261212">
+</head>
+<body data-page="products">
+  <main id="productsPage" class="container">
+    <div class="market">
+      <aside class="catbox" id="categories">
+        <h3>Semua Kategori</h3>
+        <button class="cat" type="button" onclick="showProduk('Kebutuhan Harian',this)">🍚 Kebutuhan Harian</button>
+        <button class="cat" type="button" onclick="showProduk('Makanan Ringan',this)">🍫 Makanan & Minuman Ringan</button>
+        <button class="cat" type="button" onclick="showProduk('Rumah Tangga',this)">🧹 Keperluan Rumah Tangga</button>
+        <button class="cat" type="button" onclick="showProduk('Perawatan',this)">🧴 Kesehatan & Perawatan</button>
+        <button class="cat" type="button" onclick="showProduk('Lainnya',this)">✨ Produk Lainnya</button>
+      </aside>
+      <section class="products-area">
+        <div class="section-head">
+          <h1>Produk Pilihan</h1>
+          <button class="utility-btn" type="button" onclick="showFavorites()">❤️ Favorit</button>
+        </div>
+        <div class="sortbar">
+          <button type="button" onclick="sortHarga('asc',this)">Termurah</button>
+          <button type="button" onclick="sortHarga('desc',this)">Termahal</button>
+          <button type="button" onclick="filterStock(this)">Stok Tersedia</button>
+          <button type="button" onclick="loadAll()">Reset</button>
+        </div>
+        <div id="productList" class="grid"></div>
+      </section>
+    </div>
+    <footer class="store-info">
+      <h3>Informasi Toko</h3>
+      <p><b>Alamat:</b><br>Jl. Bulak Cumpat Gang 2 No 30</p>
+      <p><b>Kontak:</b><br><a href="https://wa.me/6285895810391" target="_blank" rel="noopener noreferrer">085895810391</a></p>
+    </footer>
+  </main>
+  <script src="js/layout.js?v=multi-page-20261212"></script>
+  <script src="js/data.js?v=split-js-20261212"></script>
+  <script src="js/ui.js?v=split-js-20261212"></script>
+  <script src="js/catalog.js?v=split-js-20261212"></script>
+  <script src="js/cart.js?v=split-js-20261212"></script>
+  <script src="js/checkout.js?v=split-js-20261212"></script>
+  <script src="js/admin.js?v=split-js-20261212"></script>
+  <script src="js/app.js?v=split-js-20261212"></script>
+</body>
+</html>

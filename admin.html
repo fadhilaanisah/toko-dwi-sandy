@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin - Toko Dwi Sandy</title>
+  <link rel="stylesheet" href="css/style.css?v=orders-ui-20261212">
+  <link rel="stylesheet" href="css/navbar.css?v=multi-page-20261212">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/produk.css">
+  <link rel="stylesheet" href="css/checkout.css?v=orders-ui-20261212">
+  <link rel="stylesheet" href="css/admin.css?v=orders-ui-20261212">
+</head>
+<body data-page="admin">
+  <main id="adminPage" class="container hidden">
+    <div class="admin-header">
+      <h1 id="adminPageTitle">Kelola Produk</h1>
+    </div>
+    <div class="admin-tabs">
+      <button id="productsTabButton" class="admin-tab active" type="button" onclick="switchAdminTab('products')">Kelola Produk</button>
+      <button id="addTabButton" class="admin-tab" type="button" onclick="switchAdminTab('add')">Tambah Produk</button>
+      <button id="ordersTabButton" class="admin-tab" type="button" onclick="switchAdminTab('orders')">Kelola Pesanan <span id="adminTabBadge" class="tab-badge hidden">0</span></button>
+    </div>
+
+    <section id="productsTab" class="admin-section">
+      <div class="add-product-form">
+        <h2 class="admin-form-title">🔍 Filter & Cari Produk</h2>
+        <input id="adminSearch" placeholder="Cari nama produk..." oninput="filterAdminProducts()">
+      </div>
+      <div class="table-wrap">
+        <table class="products-table">
+          <thead>
+            <tr><th>Produk</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Aksi</th></tr>
+          </thead>
+          <tbody id="adminProductList"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="addTab" class="admin-section">
+      <div class="add-product-form">
+        <h2 class="admin-form-title">➕ Tambah Produk Baru</h2>
+        <div class="form-group">
+          <label for="newProductName">Nama Produk</label>
+          <input id="newProductName" type="text" placeholder="Masukkan nama produk">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="newProductPrice">Harga (Rp)</label>
+            <input id="newProductPrice" type="number" placeholder="Masukkan harga" min="0">
+          </div>
+          <div class="form-group">
+            <label for="newProductStock">Stok</label>
+            <input id="newProductStock" type="number" placeholder="Masukkan jumlah stok" min="0">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="newProductCategory">Kategori</label>
+          <select id="newProductCategory">
+            <option value="">-- Pilih Kategori --</option>
+            <option value="Kebutuhan Harian">🍚 Kebutuhan Harian</option>
+            <option value="Makanan Ringan">🍫 Makanan & Minuman Ringan</option>
+            <option value="Rumah Tangga">🧹 Keperluan Rumah Tangga</option>
+            <option value="Perawatan">🧴 Kesehatan & Perawatan</option>
+            <option value="Lainnya">✨ Produk Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="newProductDesc">Deskripsi</label>
+          <textarea id="newProductDesc" placeholder="Masukkan deskripsi produk..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="newProductImg">URL Gambar</label>
+          <input id="newProductImg" type="url" placeholder="Contoh: https://picsum.photos/400?26">
+        </div>
+        <div class="form-actions">
+          <button class="submit-btn" type="button" onclick="addNewProduct()">✓ Tambah Produk</button>
+          <button class="cancel-btn" type="button" onclick="resetProductForm()">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="ordersTab" class="admin-section">
+      <div class="admin-orders-heading">
+        <h2>Pesanan Customer</h2>
+        <p>Perbarui status di sini agar customer dapat melihat perkembangan pesanannya.</p>
+      </div>
+      <div class="admin-order-stage-tabs" role="tablist" aria-label="Status pesanan">
+        <button id="newOrdersTab" class="admin-order-stage-tab active" type="button" role="tab" aria-selected="true" onclick="switchAdminOrderStage('new')">Pesanan Baru <span id="newOrdersCount">0</span></button>
+        <button id="processingOrdersTab" class="admin-order-stage-tab" type="button" role="tab" aria-selected="false" onclick="switchAdminOrderStage('processing')">Pesanan Diproses <span id="processingOrdersCount">0</span></button>
+        <button id="completedOrdersTab" class="admin-order-stage-tab" type="button" role="tab" aria-selected="false" onclick="switchAdminOrderStage('completed')">Pesanan Selesai <span id="completedOrdersCount">0</span></button>
+      </div>
+      <div id="adminOrderList"></div>
+    </section>
+  </main>
+  <script src="js/layout.js?v=multi-page-20261212"></script>
+  <script src="js/data.js?v=split-js-20261212"></script>
+  <script src="js/ui.js?v=split-js-20261212"></script>
+  <script src="js/catalog.js?v=split-js-20261212"></script>
+  <script src="js/cart.js?v=split-js-20261212"></script>
+  <script src="js/checkout.js?v=split-js-20261212"></script>
+  <script src="js/admin.js?v=split-js-20261212"></script>
+  <script src="js/app.js?v=split-js-20261212"></script>
+</body>
+</html>

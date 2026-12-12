@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesanan Saya - Toko Dwi Sandy</title>
+  <link rel="stylesheet" href="css/style.css?v=orders-ui-20261212">
+  <link rel="stylesheet" href="css/navbar.css?v=multi-page-20261212">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/produk.css">
+  <link rel="stylesheet" href="css/checkout.css?v=orders-ui-20261212">
+  <link rel="stylesheet" href="css/admin.css?v=orders-ui-20261212">
+</head>
+<body data-page="orders">
+  <main id="orderPage" class="container">
+    <div class="section-head">
+      <h1>Pesanan Saya</h1>
+      <a class="utility-btn" href="products.html">Kembali Belanja</a>
+    </div>
+    <div class="customer-order-tabs" role="tablist" aria-label="Daftar pesanan">
+      <button id="currentOrdersTab" class="customer-order-tab active" type="button" role="tab" aria-selected="true" onclick="setCustomerOrderView('current')">Pesanan Saya</button>
+      <button id="orderHistoryTab" class="customer-order-tab" type="button" role="tab" aria-selected="false" onclick="setCustomerOrderView('history')">Riwayat Pesanan</button>
+    </div>
+    <div id="orderList"></div>
+  </main>
+  <script src="js/layout.js?v=multi-page-20261212"></script>
+  <script src="js/data.js?v=split-js-20261212"></script>
+  <script src="js/ui.js?v=split-js-20261212"></script>
+  <script src="js/catalog.js?v=split-js-20261212"></script>
+  <script src="js/cart.js?v=split-js-20261212"></script>
+  <script src="js/checkout.js?v=split-js-20261212"></script>
+  <script src="js/admin.js?v=split-js-20261212"></script>
+  <script src="js/app.js?v=split-js-20261212"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keranjang - Toko Dwi Sandy</title>
+  <link rel="stylesheet" href="css/style.css?v=orders-ui-20261212">
+  <link rel="stylesheet" href="css/navbar.css?v=multi-page-20261212">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/produk.css">
+  <link rel="stylesheet" href="css/checkout.css?v=orders-ui-20261212">
+  <link rel="stylesheet" href="css/admin.css?v=orders-ui-20261212">
+</head>
+<body data-page="cart">
+  <main id="cartPage" class="container">
+    <div class="section-head">
+      <h1>Keranjang Belanja</h1>
+      <a class="utility-btn" href="products.html">Lanjut Belanja</a>
+    </div>
+    <div class="cart-layout">
+      <div id="cartItems"></div>
+      <aside class="summary-card">
+        <h2>Ringkasan Pesanan</h2>
+        <div class="summary-row"><span>Subtotal</span><b>Rp <span id="subtotalHarga">0</span></b></div>
+        <div class="summary-row"><span>Ongkir</span><b>Dikonfirmasi admin</b></div>
+        <div class="summary-row total"><span>Total produk</span><span>Rp <span id="totalHarga">0</span></span></div>
+        <div class="qris-cart">
+          <strong>📱 Pembayaran QRIS</strong>
+          <p>QRIS adalah satu-satunya metode pembayaran. Konfirmasi pembayaran dilakukan bersama admin.</p>
+        </div>
+        <button class="checkout-btn" type="button" onclick="checkoutCart()">Lanjut ke Checkout</button>
+        <button class="clear-btn" type="button" onclick="clearCart()">Kosongkan Keranjang</button>
+      </aside>
+    </div>
+  </main>
+  <script src="js/layout.js?v=multi-page-20261212"></script>
+  <script src="js/data.js?v=split-js-20261212"></script>
+  <script src="js/ui.js?v=split-js-20261212"></script>
+  <script src="js/catalog.js?v=split-js-20261212"></script>
+  <script src="js/cart.js?v=split-js-20261212"></script>
+  <script src="js/checkout.js?v=split-js-20261212"></script>
+  <script src="js/admin.js?v=split-js-20261212"></script>
+  <script src="js/app.js?v=split-js-20261212"></script>
+</body>
+</html>
