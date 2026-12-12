@@ -25,8 +25,8 @@ function card(p){
     </div>
   </div>`;
 }
-function renderProducts(arr){
-  const productList = document.getElementById('productList');
+function renderProducts(arr,targetId="productList"){
+  const productList = document.getElementById(targetId);
   if(!productList) return;
   productList.innerHTML="";
   if(arr.length===0){
@@ -89,7 +89,8 @@ function toggleFavorite(name){
     showToast("❤️ Ditambahkan ke favorit");
   }
   saveData();
-  searchItem();
+  if(document.body.dataset.page==="home") renderProducts(getAllProducts(),"homeProductList");
+  else searchItem();
 }
 function showFavorites(){
   if(document.body.dataset.page!=="products"){
