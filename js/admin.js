@@ -56,14 +56,28 @@ function renderAdminOrders(){
         ? `<button class="action-btn edit-btn" onclick="advanceOrderStatus('${escapeHtml(order.id)}')">Ubah status: ${nextStatus}</button>`
         : "";
     const stageLabel=orderStage==="new"?"Pesanan Baru":orderStage==="processing"?"Pesanan Diproses":"Pesanan Selesai";
+    const customerName=order.customerName||"Belum tercatat";
+    const customerPhone=order.customerPhone||"Belum tercatat";
+    const customerEmail=order.customerEmail||"Pesanan tanpa login akun";
+    const customerAddress=order.customerAddress||"Belum tercatat";
+    const customerInfoMissing=!order.customerName||!order.customerPhone||!order.customerAddress;
     return `<article class="order-card admin-order-card">
       <div class="admin-order-top">
         <div><h3>${escapeHtml(order.id)}</h3><p class="admin-order-time">${dateLabel}</p></div>
         <span class="admin-order-status">${stageLabel}</span>
       </div>
+      <section class="admin-order-customer-info" aria-label="Informasi customer">
+        <h4>Informasi Customer</h4>
+        <div class="admin-order-customer-grid">
+          <div><strong>Nama</strong><span>${escapeHtml(customerName)}</span></div>
+          <div><strong>Nomor telepon</strong><span>${escapeHtml(customerPhone)}</span></div>
+          <div><strong>Email</strong><span>${escapeHtml(customerEmail)}</span></div>
+          <div class="admin-order-address"><strong>Alamat pengiriman</strong><span>${escapeHtml(customerAddress)}</span></div>
+          <div class="admin-order-notes"><strong>Catatan untuk penjual</strong><span>${escapeHtml(order.notes||"Tidak ada catatan")}</span></div>
+        </div>
+        ${customerInfoMissing?'<p class="admin-order-missing">Sebagian informasi tidak tersimpan pada data pesanan ini.</p>':""}
+      </section>
       <div class="admin-order-details">
-        <div><strong>Customer</strong>${escapeHtml(order.customerName||"—")}<p class="admin-order-muted">${escapeHtml(order.customerPhone||"")}${order.customerEmail?" · "+escapeHtml(order.customerEmail):""}</p></div>
-        <div><strong>Alamat pengiriman</strong>${escapeHtml(order.customerAddress||"—")}<p class="admin-order-muted">${order.notes?"Catatan: "+escapeHtml(order.notes):"Tanpa catatan"}</p></div>
         <div><strong>Pembayaran</strong>${paymentLabel} · ${escapeHtml(paymentStatus)}</div>
         <div><strong>Ringkasan</strong>${order.items.length} jenis produk</div>
       </div>
