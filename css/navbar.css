@@ -80,6 +80,10 @@ body.dark nav{
   align-items:center;
   gap:10px;
 }
+body.admin-mode nav .nav-right{
+  margin-left:auto;
+  justify-content:flex-end;
+}
 .nav-btn{
   cursor:pointer;
   padding:10px 14px;
@@ -293,5 +297,6 @@ button.nav-btn{border:0;background:transparent;font-family:inherit;font-size:inh
   nav{flex-wrap:wrap;padding:14px 18px;}
   .nav-search{order:3;flex:1 0 100%;}
   .nav-right{gap:4px;overflow-x:auto;width:100%;padding-bottom:2px;}
+  body.admin-mode nav .nav-right{justify-content:flex-end;}
   .nav-btn{font-size:14px;padding:9px 11px;}
 }
