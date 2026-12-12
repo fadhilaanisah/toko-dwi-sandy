@@ -10,7 +10,7 @@ Database tidak diperlukan untuk mencoba alur demo.
 
 ## Halaman dan fitur
 
-- `index.html` — beranda toko.
+- `index.html` — beranda toko dan daftar semua produk.
 - `products.html` — katalog, pencarian, kategori, dan favorit produk.
 - `cart.html` — keranjang belanja.
 - `checkout.html` — checkout dengan pembayaran QRIS.
