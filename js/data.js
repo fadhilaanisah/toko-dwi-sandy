@@ -132,9 +132,13 @@ function syncStorage(event){
     renderAdminOrders();
   }else if(event.key==="products" && event.newValue){
     products=JSON.parse(event.newValue);
-    const searchInput=document.getElementById("searchInput");
-    if(searchInput && searchInput.value.trim()) searchItem();
-    else loadAll();
+    if(document.body.dataset.page==="home"){
+      renderProducts(getAllProducts(),"homeProductList");
+    }else{
+      const searchInput=document.getElementById("searchInput");
+      if(searchInput && searchInput.value.trim()) searchItem();
+      else loadAll();
+    }
     if(isAdminLoggedIn) renderAdminProducts(getAllProducts());
   }else if(event.key==="currentUser"){
     currentUser=event.newValue ? JSON.parse(event.newValue) : null;
