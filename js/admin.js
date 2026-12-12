@@ -50,11 +50,17 @@ function renderAdminOrders(){
     const paymentAction=order.paymentMethod==="qris" && paymentStatus!=="Pembayaran dikonfirmasi"
       ? `<button class="action-btn edit-btn" onclick="confirmOrderPayment('${escapeHtml(order.id)}')">Tandai QRIS dibayar</button>`
       : "";
-    const statusAction=orderStage==="new"
-      ? `<button class="action-btn edit-btn" onclick="startProcessingOrder('${escapeHtml(order.id)}')">Mulai proses pesanan</button>`
-      : orderStage==="processing" && nextStatus
-        ? `<button class="action-btn edit-btn" onclick="advanceOrderStatus('${escapeHtml(order.id)}')">Ubah status: ${nextStatus}</button>`
-        : "";
+    const mustConfirmPayment=order.paymentMethod==="qris" && paymentStatus!=="Pembayaran dikonfirmasi";
+    const statusAction=mustConfirmPayment
+      ? ""
+      : orderStage==="new"
+        ? `<button class="action-btn edit-btn" onclick="startProcessingOrder('${escapeHtml(order.id)}')">Mulai proses pesanan</button>`
+        : orderStage==="processing" && nextStatus
+          ? `<button class="action-btn edit-btn" onclick="advanceOrderStatus('${escapeHtml(order.id)}')">Ubah status: ${nextStatus}</button>`
+          : "";
+    const paymentHint=orderStage==="new" && mustConfirmPayment
+      ? `<p class="admin-order-payment-hint">Konfirmasi pembayaran QRIS sebelum mulai memproses pesanan.</p>`
+      : "";
     const stageLabel=orderStage==="new"?"Pesanan Baru":orderStage==="processing"?"Pesanan Diproses":"Pesanan Selesai";
     const customerName=order.customerName||"Belum tercatat";
     const customerPhone=order.customerPhone||"Belum tercatat";
@@ -83,7 +89,8 @@ function renderAdminOrders(){
       </div>
       <ul class="admin-order-items">${items}</ul>
       <p class="admin-order-total">Total: Rp ${Number(order.total).toLocaleString()}</p>
-      <div class="admin-order-actions">${statusAction}${paymentAction}</div>
+      <div class="admin-order-actions">${paymentAction}${statusAction}</div>
+      ${paymentHint}
     </article>`;
   }).join("");
 }
@@ -125,6 +132,10 @@ function markOrdersSeen(){
 function advanceOrderStatus(orderId){
   const order=orders.find(item=>item.id===orderId);
   if(!order || getOrderStage(order)!=="processing") return;
+  if(order.paymentMethod==="qris" && order.paymentStatus!=="Pembayaran dikonfirmasi"){
+    showToast("Konfirmasi pembayaran QRIS terlebih dahulu");
+    return;
+  }
   const statusIndex=Math.max(0,Number(order.statusIndex)||0);
   if(statusIndex>=statusSteps.length-1) return;
   order.statusIndex=statusIndex+1;
@@ -139,6 +150,10 @@ function advanceOrderStatus(orderId){
 function startProcessingOrder(orderId){
   const order=orders.find(item=>item.id===orderId);
   if(!order || getOrderStage(order)!=="new") return;
+  if(order.paymentMethod==="qris" && order.paymentStatus!=="Pembayaran dikonfirmasi"){
+    showToast("Konfirmasi pembayaran QRIS terlebih dahulu");
+    return;
+  }
   order.orderStage="processing";
   saveOrders();
   switchAdminOrderStage("processing");
