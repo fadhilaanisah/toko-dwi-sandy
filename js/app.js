@@ -39,7 +39,9 @@ document.addEventListener('DOMContentLoaded', function(){
   updateUserMenu();
   updateAdminOrderBadge();
   setAdminMode(page==="admin" && isAdminLoggedIn);
-  if(page==="products"){
+  if(page==="home"){
+    renderProducts(getAllProducts(),"homeProductList");
+  }else if(page==="products"){
     const searchInput=document.getElementById("searchInput");
     const keyword=params.get("q")||"";
     if(searchInput) searchInput.value=keyword;
