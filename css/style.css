@@ -404,6 +404,7 @@ body.dark .product:hover{
 .store-info a{color:var(--primary-2);font-weight:900;text-decoration:none;}
 .store-info p{line-height:1.55;margin-top:8px;}
 .store-copyright{font-size:13px;color:var(--muted);margin-top:12px;}
+.home-products{margin-top:28px;}
 .home-shortcuts{margin-top:28px;}
 .home-shortcut-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
 .home-shortcut-grid a{
